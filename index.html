@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I'm Sorry</title>
+  <meta name="description" content="A heartfelt apology page with interactive buttons.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 30%, #1a0a2e 70%, #16213e 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      color: #fff;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* ── Floating hearts background ── */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0.15;
+      animation: floatHeart 8s ease-in-out infinite;
+    }
+
+    @keyframes floatHeart {
+
+      0%,
+      100% {
+        transform: translateY(100vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.25;
+      }
+
+      50% {
+        transform: translateY(50vh) rotate(180deg) scale(1.2);
+        opacity: 0.25;
+      }
+
+      90% {
+        opacity: 0.25;
+      }
+
+      100% {
+        transform: translateY(-100px) rotate(360deg) scale(0.8);
+        opacity: 0;
+      }
+    }
+
+    /* ── Main layout ── */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* ── Image row: both images side by side ── */
+    .img-row {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+      animation: fadeInUp 1s ease-out both;
+    }
+
+    .img-card {
+      background: rgba(255, 220, 235, 0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 200, 220, 0.25);
+      border-radius: 24px;
+      padding: 12px;
+      box-shadow: 0 8px 32px rgba(255, 154, 180, 0.2), 0 0 20px rgba(255, 180, 210, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+
+    .img-card:nth-child(2) {
+      animation-delay: 0.8s;
+      animation-direction: reverse;
+    }
+
+    .img-card:hover {
+      transform: scale(1.07) translateY(-6px) rotate(-2deg);
+      box-shadow: 0 16px 48px rgba(255, 154, 180, 0.4), 0 0 36px rgba(255, 180, 210, 0.25);
+    }
+
+    /* ── Flower image ── */
+    .flower-img {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      border-radius: 16px;
+      display: block;
+    }
+
+    .flower-img:hover {
+      transform: none;
+    }
+
+    @keyframes gentleFloat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounceIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.3) translateY(-30px);
+      }
+
+      50% {
+        transform: scale(1.05) translateY(5px);
+      }
+
+      70% {
+        transform: scale(0.95) translateY(-2px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* ── Headings ── */
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #ff9a9e, #fecfef, #ffdde1, #fecfef);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeIn 1s ease-out 0.3s both;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 24px;
+      text-align: center;
+      animation: fadeIn 1s ease-out 0.5s both;
+    }
+
+    /* ── Message box ── */
+    .message-box {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 28px 26px;
+      margin-bottom: 24px;
+      line-height: 1.8;
+      font-size: 1.05rem;
+      animation: fadeIn 1s ease-out 0.7s both;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .message-box:hover {
+      transform: scale(1.02) translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25), 0 0 50px rgba(254, 207, 239, 0.15);
+      border-color: rgba(254, 207, 239, 0.35);
+    }
+
+    .message-box p {
+      margin-bottom: 10px;
+    }
+
+    .message-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      text-align: right;
+      margin-top: 14px;
+      color: #fecfef;
+    }
+
+    /* ── Heart image ── */
+    .heart-img-wrap {
+      display: none;
+    }
+
+    /* hidden — heart image moved into .img-row */
+
+    .heart-img {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      border-radius: 16px;
+      display: block;
+      animation: heartPulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes heartPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    /* ── Button area ── */
+    .btn-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      animation: fadeIn 1s ease-out 1s both;
+      position: relative;
+    }
+
+    /* ── Shared circular button base ── */
+    .btn-circle {
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.2;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .btn-circle::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-circle:hover::before {
+      left: 100%;
+    }
+
+    /* ── Green "Forgive me" button ── */
+    #forgiveBtn {
+      width: 120px;
+      height: 120px;
+      font-size: 1rem;
+      background: radial-gradient(circle at 35% 35%, #5effa0, #22c55e 60%, #16a34a);
+      box-shadow: 0 8px 30px rgba(34, 197, 94, 0.55), 0 0 0 4px rgba(34, 197, 94, 0.2);
+      transform: scale(var(--scale, 1));
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.4s ease, height 0.4s ease, box-shadow 0.3s ease;
+      padding: 8px;
+    }
+
+    #forgiveBtn:hover {
+      box-shadow: 0 12px 40px rgba(34, 197, 94, 0.7), 0 0 0 6px rgba(34, 197, 94, 0.3);
+      filter: brightness(1.1);
+    }
+
+    #forgiveBtn:active {
+      filter: brightness(0.95);
+    }
+
+    /* ── Red "No" button ── */
+    #noBtn {
+      width: 55px;
+      height: 55px;
+      font-size: 0.75rem;
+      background: radial-gradient(circle at 35% 35%, #ff7f7f, #ef4444 60%, #b91c1c);
+      box-shadow: 0 8px 30px rgba(239, 68, 68, 0.55), 0 0 0 4px rgba(239, 68, 68, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #noBtn:hover {
+      box-shadow: 0 12px 40px rgba(239, 68, 68, 0.7), 0 0 0 6px rgba(239, 68, 68, 0.3);
+      filter: brightness(1.1);
+    }
+
+    /* ── Sparkle burst ── */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 200;
+      font-size: 22px;
+      animation: sparkleBurst 0.9s ease-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes sparkleBurst {
+      0% {
+        opacity: 1;
+        transform: scale(0) translate(0, 0);
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(1.5) translate(var(--tx), var(--ty));
+      }
+    }
+
+    /* ── "No" click message ── */
+    .no-msg {
+      margin-top: 14px;
+      font-size: 1rem;
+      opacity: 0;
+      transition: opacity 0.4s;
+      text-align: center;
+      color: #fecfef;
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+
+    .no-msg.visible {
+      opacity: 1;
+    }
+
+    footer {
+      margin-top: 44px;
+      font-size: 0.85rem;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts-bg" id="heartsBg"></div>
+
+
+  <div class="container">
+    <h1>I'm So Sorry</h1>
+    <p class="subtitle">Please forgive me</p>
+
+    <!-- Images side by side -->
+    <div class="img-row">
+      <div class="img-card">
+        <img class="flower-img" src="img/flowers-cartoon.png" alt="Cute cartoon flowers" />
+      </div>
+      <div class="img-card">
+        <img class="heart-img" src="img/love-cartoon.png" alt="Cute cartoon hearts" />
+      </div>
+    </div>
+
+    <p class="no-msg" id="noMsg">Please don't say no...</p>
+
+    <div class="btn-area" id="btnArea">
+      <button class="btn-circle" id="forgiveBtn" onclick="onForgive()">Forgive me</button>
+      <button class="btn-circle" id="noBtn" onclick="onNo()">No</button>
+    </div>
+  </div>
+
+  <script>
+    /* ── Floating hearts ── */
+    (function () {
+      var bg = document.getElementById('heartsBg');
+      var symbols = ['💕', '💖', '💗', '💓', '❤️', '💝', '🌟', '✨'];
+      for (var i = 0; i < 14; i++) {
+        var s = document.createElement('span');
+        s.className = 'heart';
+        s.textContent = symbols[i % symbols.length];
+        s.style.left = (Math.random() * 95) + '%';
+        s.style.animationDelay = (Math.random() * 8) + 's';
+        s.style.fontSize = (14 + Math.random() * 18) + 'px';
+        bg.appendChild(s);
+      }
+    })();
+
+    /* ── No Button logic ── */
+    var noClickCount = 0;
+    var noMessages = [
+      "Please don't say no...",
+      "Are you sure? Come on...",
+      "I'm begging you!",
+      "That hurt! Try again?",
+      "One more chance, please!",
+      "My heart is breaking...",
+      "Just click Forgive me!",
+      "You can't catch it, but you CAN forgive!",
+    ];
+
+    var noBtn = document.getElementById('noBtn');
+    var forgiveBtn = document.getElementById('forgiveBtn');
+    var noMsg = document.getElementById('noMsg');
+
+    function onNo() {
+      noClickCount++;
+
+      // 1. Grow Forgive Me button - it will naturally push the "No" button right
+      var scale = 1 + (noClickCount * 0.4);
+      forgiveBtn.style.setProperty('--scale', scale);
+
+      var newSize = 120 + (noClickCount * 30);
+      forgiveBtn.style.width = newSize + 'px';
+      forgiveBtn.style.height = newSize + 'px';
+      forgiveBtn.style.fontSize = (1 + noClickCount * 0.15) + 'rem';
+
+      // 2. Update plea message
+      var msgIdx = Math.min(noClickCount - 1, noMessages.length - 1);
+      noMsg.textContent = noMessages[msgIdx];
+      noMsg.classList.add('visible');
+
+      // 3. Sparkles at the red button's current position
+      var rect = noBtn.getBoundingClientRect();
+      spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['💔', '😢', '❌']);
+    }
+
+    function onForgive() {
+      /* Sparkle burst then navigate */
+      var rect = forgiveBtn.getBoundingClientRect();
+      spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2,
+        ['💚', '✨', '🌟', '💕', '🎉', '🥳', '💖', '🌸'], 18);
+      forgiveBtn.textContent = 'YAY!';
+      forgiveBtn.style.pointerEvents = 'none';
+      setTimeout(function () {
+        window.location.href = 'happy.html';
+      }, 900);
+    }
+
+    function spawnSparkles(cx, cy, symbols, count) {
+      count = count || 10;
+      for (var i = 0; i < count; i++) {
+        var s = document.createElement('span');
+        s.className = 'sparkle';
+        s.textContent = symbols[i % symbols.length];
+        var angle = (i / count) * Math.PI * 2;
+        var dist = 60 + Math.random() * 80;
+        s.style.left = cx + 'px';
+        s.style.top = cy + 'px';
+        s.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        s.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+        document.body.appendChild(s);
+        setTimeout((function (el) { return function () { el.remove(); }; }(s)), 1000);
+      }
+    }
+  </script>
+</body>
+
+</html>
